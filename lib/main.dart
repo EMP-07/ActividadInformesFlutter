@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:printing/printing.dart';
+import 'data/products_data.dart';
+import 'reports/inventory_report.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,8 +32,12 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const Scaffold(
-        body: Center(child: Text('Módulo de informes')),
+      home: Scaffold(
+        appBar: AppBar(title: const Text('Informe de inventario')),
+        body: PdfPreview(
+          build: (format) =>
+              buildInventoryReport(inventory, filterText: 'Sin filtros'),
+        ),
       ),
     );
   }
