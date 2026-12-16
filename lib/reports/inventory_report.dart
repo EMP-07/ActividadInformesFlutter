@@ -12,10 +12,12 @@ Future<Uint8List> buildInventoryReport(
   required String filterText,
 }) async {
   // 1. Cargar las fuentes Roboto (para tildes, ñ y €)
-  final regular =
-      pw.Font.ttf(await rootBundle.load('assets/fonts/Roboto-Regular.ttf'));
-  final bold =
-      pw.Font.ttf(await rootBundle.load('assets/fonts/Roboto-Bold.ttf'));
+  final regular = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Roboto-Regular.ttf'),
+  );
+  final bold = pw.Font.ttf(
+    await rootBundle.load('assets/fonts/Roboto-Bold.ttf'),
+  );
 
   final generatedAt = DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
 
@@ -44,8 +46,10 @@ Future<Uint8List> buildInventoryReport(
               'Informe de inventario',
               style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 16),
             ),
-            pw.Text('Generado: $generatedAt',
-                style: const pw.TextStyle(fontSize: 10)),
+            pw.Text(
+              'Generado: $generatedAt',
+              style: const pw.TextStyle(fontSize: 10),
+            ),
           ],
         ),
       ),
@@ -62,34 +66,52 @@ Future<Uint8List> buildInventoryReport(
       // Contenido
       build: (context) => [
         // Línea con el filtro aplicado
-        pw.Text('Filtro aplicado: $filterText',
-            style: const pw.TextStyle(fontSize: 11)),
+        pw.Text(
+          'Filtro aplicado: $filterText',
+          style: const pw.TextStyle(fontSize: 11),
+        ),
         pw.SizedBox(height: 10),
 
         // Tabla base (la modificaremos en el requisito 4)
-        pw.TableHelper.fromTextArray(
-          headers: [
-            'Código',
-            'Nombre',
-            'Categoría',
-            'Stock',
-            'Precio',
-            'Mínimo'
-          ],
-          data: products
-              .map((p) => [
+        // Si no hay productos, mensaje; si hay, la tabla
+        if (products.isEmpty)
+          pw.Container(
+            padding: const pw.EdgeInsets.all(16),
+            alignment: pw.Alignment.center,
+            child: pw.Text(
+              'Ningún producto cumple el filtro seleccionado.',
+              style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12),
+            ),
+          )
+        else
+          pw.TableHelper.fromTextArray(
+            headers: [
+              'Código',
+              'Nombre',
+              'Categoría',
+              'Stock',
+              'Precio',
+              'Mínimo',
+            ],
+            data: products
+                .map(
+                  (p) => [
                     p.code,
                     p.name,
                     p.category,
                     p.stock.toString(),
                     p.unitPrice.toString(),
                     p.minStock.toString(),
-                  ])
-              .toList(),
-          headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
-          headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
-          cellStyle: const pw.TextStyle(fontSize: 9),
-        ),
+                  ],
+                )
+                .toList(),
+            headerStyle: pw.TextStyle(
+              fontWeight: pw.FontWeight.bold,
+              fontSize: 10,
+            ),
+            headerDecoration: const pw.BoxDecoration(color: PdfColors.grey300),
+            cellStyle: const pw.TextStyle(fontSize: 9),
+          ),
         pw.SizedBox(height: 16),
 
         // Cuadro resumen
@@ -99,9 +121,13 @@ Future<Uint8List> buildInventoryReport(
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             children: [
-              pw.Text('Resumen',
-                  style: pw.TextStyle(
-                      fontWeight: pw.FontWeight.bold, fontSize: 12)),
+              pw.Text(
+                'Resumen',
+                style: pw.TextStyle(
+                  fontWeight: pw.FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
               pw.SizedBox(height: 4),
               pw.Text('Número de productos: ${products.length}'),
             ],
