@@ -101,19 +101,45 @@ Future<Uint8List> buildInventoryReport(
               'Mínimo',
               'Valor stock',
             ],
-            data: products
-                .map(
-                  (p) => [
-                    p.code,
-                    p.name,
-                    p.category,
-                    p.stock.toString(),
-                    p.unitPrice.toString(),
-                    p.minStock.toString(),
-                    p.stockValue.toStringAsFixed(2),
-                  ],
-                )
-                .toList(),
+
+            // Truco: en cada celda pasamos el producto completo,
+            // así más abajo podemos saber si la fila tiene stock bajo.
+            data: products.map((p) => List<Product>.filled(7, p)).toList(),
+
+            // Cambio 3: qué texto sale en cada columna (con formato de moneda)
+            cellFormat: (index, data) {
+              final p = data as Product;
+              return switch (index) {
+                0 => p.code,
+                1 => p.name,
+                2 => p.category,
+                3 => p.stock.toString(),
+                4 => money.format(p.unitPrice),
+                5 => p.minStock.toString(),
+                _ => money.format(p.stockValue),
+              };
+            },
+
+            // Cambio 1: fondo rojo claro si el producto tiene stock bajo
+            cellDecoration: (index, data, rowNum) =>
+                (data as Product).isLowStock
+                ? const pw.BoxDecoration(color: PdfColors.red100)
+                : const pw.BoxDecoration(),
+
+            // Cambio 2: columnas numéricas (3 a 6) a la derecha
+            headerAlignments: {
+              3: pw.Alignment.centerRight,
+              4: pw.Alignment.centerRight,
+              5: pw.Alignment.centerRight,
+              6: pw.Alignment.centerRight,
+            },
+            cellAlignments: {
+              3: pw.Alignment.centerRight,
+              4: pw.Alignment.centerRight,
+              5: pw.Alignment.centerRight,
+              6: pw.Alignment.centerRight,
+            },
+
             headerStyle: pw.TextStyle(
               fontWeight: pw.FontWeight.bold,
               fontSize: 10,
