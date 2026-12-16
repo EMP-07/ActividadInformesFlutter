@@ -20,6 +20,13 @@ Future<Uint8List> buildInventoryReport(
   );
 
   final generatedAt = DateFormat('dd/MM/yyyy HH:mm').format(DateTime.now());
+  // Formato de moneda en español: 1.234,50 €
+  final money = NumberFormat.currency(locale: 'es_ES', symbol: '€');
+
+  // Cálculos para el resumen
+  final totalUnits = products.fold<int>(0, (sum, p) => sum + p.stock);
+  final lowStockCount = products.where((p) => p.isLowStock).length;
+  final totalValue = products.fold<double>(0, (sum, p) => sum + p.stockValue);
 
   // 2. Crear el documento con esas fuentes
   final doc = pw.Document(
@@ -92,6 +99,7 @@ Future<Uint8List> buildInventoryReport(
               'Stock',
               'Precio',
               'Mínimo',
+              'Valor stock',
             ],
             data: products
                 .map(
@@ -102,6 +110,7 @@ Future<Uint8List> buildInventoryReport(
                     p.stock.toString(),
                     p.unitPrice.toString(),
                     p.minStock.toString(),
+                    p.stockValue.toStringAsFixed(2),
                   ],
                 )
                 .toList(),
@@ -130,6 +139,11 @@ Future<Uint8List> buildInventoryReport(
               ),
               pw.SizedBox(height: 4),
               pw.Text('Número de productos: ${products.length}'),
+              pw.Text('Unidades totales: $totalUnits'),
+              pw.Text('Productos con stock bajo: $lowStockCount'),
+              pw.Text(
+                'Valor total del inventario: ${money.format(totalValue)}',
+              ),
             ],
           ),
         ),
