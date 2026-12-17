@@ -29,8 +29,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
       category: _category,
       onlyLowStock: _onlyLowStock,
     );
-    final filterText =
-        describeFilter(category: _category, onlyLowStock: _onlyLowStock);
+    final filterText = describeFilter(
+      category: _category,
+      onlyLowStock: _onlyLowStock,
+    );
 
     // Texto visible y, a la vez, el que anuncia el lector de pantalla
     final countText = filtered.isEmpty
@@ -74,8 +76,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
                   child: SwitchListTile(
                     title: const Text('Solo stock bajo'),
                     value: _onlyLowStock,
-                    onChanged: (value) =>
-                        setState(() => _onlyLowStock = value),
+                    onChanged: (value) => setState(() => _onlyLowStock = value),
                   ),
                 ),
               ],
@@ -104,7 +105,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
               label: 'Vista previa del informe de inventario',
               child: PdfPreview(
                 build: (format) =>
-                    buildInventoryReport(filtered, filterText: filterText),
+                    InventoryReport(filtered, filterText: filterText).build(),
                 pdfFileName: 'informe_inventario.pdf',
                 canChangeOrientation: false,
                 canChangePageFormat: false,
