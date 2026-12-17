@@ -33,11 +33,57 @@ class SalesReport extends ReportTemplate {
       ];
     }
 
-    final groups = SalesSummary(sales).groupByCategory();
+    final summary = SalesSummary(sales);
 
     return [
-      for (final group in groups) ..._buildGroup(group),
+      for (final group in summary.groupByCategory()) ..._buildGroup(group),
+      _buildTotals(summary),
     ];
+  } // <-- aquí termina buildContent()
+
+  /// Cuadro final con los totales generales.
+  pw.Widget _buildTotals(SalesSummary summary) {
+    pw.Widget row(String label, String value, {bool bold = false}) {
+      final style = pw.TextStyle(
+        fontWeight: bold ? pw.FontWeight.bold : pw.FontWeight.normal,
+        fontSize: bold ? 11 : 10,
+      );
+      return pw.Padding(
+        padding: const pw.EdgeInsets.symmetric(vertical: 2),
+        child: pw.Row(
+          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+          children: [
+            pw.Text(label, style: style),
+            pw.Text(value, style: style),
+          ],
+        ),
+      );
+    }
+
+    return pw.Align(
+      alignment: pw.Alignment.centerRight,
+      child: pw.Container(
+        width: 270,
+        padding: const pw.EdgeInsets.all(10),
+        decoration: pw.BoxDecoration(border: pw.Border.all(width: 1)),
+        child: pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text('Resumen general',
+                style: pw.TextStyle(
+                    fontWeight: pw.FontWeight.bold, fontSize: 12)),
+            pw.SizedBox(height: 4),
+            row('Categorías', '${summary.categoryCount}'),
+            row('Líneas de venta', '${summary.lineCount}'),
+            row('Unidades', '${summary.totalUnits}'),
+            pw.Divider(),
+            row('Base imponible', money.format(summary.taxBase)),
+            row('IVA (21 %)', money.format(summary.vat)),
+            row('Total', money.format(summary.total), bold: true),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Un grupo = cabecera + tabla de detalle + línea de subtotal.
