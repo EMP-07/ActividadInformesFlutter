@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "fecha": "2026-12-15T10:20:00",
+    "cliente": "Taller Ruiz",
+    "producto": "Switch 8 puertos",
+    "categoria": "Redes",
+    "unidades": 7,
+    "precioUnitario": 24.0
+  },
+  {
+    "id": 2,
+    "fecha": "2026-12-18T12:05:00",
+    "cliente": "Papelería Martín",
+    "producto": "Disco duro externo 2 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 2,
+    "precioUnitario": 89.9
+  },
+  {
+    "id": 3,
+    "fecha": "2026-12-22T17:45:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Disco duro externo 2 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 6,
+    "precioUnitario": 89.9
+  },
+  {
+    "id": 4,
+    "fecha": "2026-12-30T09:10:00",
+    "cliente": "Clínica Dental Sol",
+    "producto": "Ratón inalámbrico",
+    "categoria": "Periféricos",
+    "unidades": 1,
+    "precioUnitario": 14.9
+  },
+  {
+    "id": 5,
+    "fecha": "2026-12-31T23:59:00",
+    "cliente": "Bar La Plaza",
+    "producto": "Router WiFi 6",
+    "categoria": "Redes",
+    "unidades": 7,
+    "precioUnitario": 64.9
+  },
+  {
+    "id": 6,
+    "fecha": "2027-01-01T00:00:00",
+    "cliente": "Clínica Dental Sol",
+    "producto": "Router WiFi 6",
+    "categoria": "Redes",
+    "unidades": 2,
+    "precioUnitario": 64.9
+  },
+  {
+    "id": 7,
+    "fecha": "2027-01-04T09:30:00",
+    "cliente": "Bar La Plaza",
+    "producto": "Disco duro externo 2 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 1,
+    "precioUnitario": 89.9
+  },
+  {
+    "id": 8,
+    "fecha": "2027-01-05T11:15:00",
+    "cliente": "Clínica Dental Sol",
+    "producto": "Ratón inalámbrico",
+    "categoria": "Periféricos",
+    "unidades": 11,
+    "precioUnitario": 14.9
+  },
+  {
+    "id": 9,
+    "fecha": "2027-01-07T16:40:00",
+    "cliente": "Bar La Plaza",
+    "producto": "Ratón inalámbrico",
+    "categoria": "Periféricos",
+    "unidades": 1,
+    "precioUnitario": 14.9
+  },
+  {
+    "id": 10,
+    "fecha": "2027-01-09T10:00:00",
+    "cliente": "Papelería Martín",
+    "producto": "Cable Ethernet 5 m",
+    "categoria": "Redes",
+    "unidades": 9,
+    "precioUnitario": 6.75
+  },
+  {
+    "id": 11,
+    "fecha": "2027-01-11T13:25:00",
+    "cliente": "Gestoría Vega",
+    "producto": "Disco SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 7,
+    "precioUnitario": 79.0
+  },
+  {
+    "id": 12,
+    "fecha": "2027-01-12T18:10:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Disco SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 10,
+    "precioUnitario": 79.0
+  },
+  {
+    "id": 13,
+    "fecha": "2027-01-14T09:55:00",
+    "cliente": "Taller Ruiz",
+    "producto": "Webcam Full HD",
+    "categoria": "Periféricos",
+    "unidades": 2,
+    "precioUnitario": 39.5
+  },
+  {
+    "id": 14,
+    "fecha": "2027-01-15T12:30:00",
+    "cliente": "Academia Futuro",
+    "producto": "Cable Ethernet 5 m",
+    "categoria": "Redes",
+    "unidades": 2,
+    "precioUnitario": 6.75
+  },
+  {
+    "id": 15,
+    "fecha": "2027-01-18T17:05:00",
+    "cliente": "Papelería Martín",
+    "producto": "Router WiFi 6",
+    "categoria": "Redes",
+    "unidades": 10,
+    "precioUnitario": 64.9
+  },
+  {
+    "id": 16,
+    "fecha": "2027-01-19T10:45:00",
+    "cliente": "Estudio Lumen",
+    "producto": "Disco SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 11,
+    "precioUnitario": 79.0
+  },
+  {
+    "id": 17,
+    "fecha": "2027-01-21T15:20:00",
+    "cliente": "Academia Futuro",
+    "producto": "Auriculares con micro",
+    "categoria": "Periféricos",
+    "unidades": 8,
+    "precioUnitario": 29.95
+  },
+  {
+    "id": 18,
+    "fecha": "2027-01-22T11:00:00",
+    "cliente": "Academia Futuro",
+    "producto": "Auriculares con micro",
+    "categoria": "Periféricos",
+    "unidades": 5,
+    "precioUnitario": 29.95
+  },
+  {
+    "id": 19,
+    "fecha": "2027-01-25T09:15:00",
+    "cliente": "Taller Ruiz",
+    "producto": "Cable Ethernet 5 m",
+    "categoria": "Redes",
+    "unidades": 12,
+    "precioUnitario": 6.75
+  },
+  {
+    "id": 20,
+    "fecha": "2027-01-26T14:35:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Disco SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 10,
+    "precioUnitario": 79.0
+  },
+  {
+    "id": 21,
+    "fecha": "2027-01-27T16:50:00",
+    "cliente": "Estudio Lumen",
+    "producto": "Switch 8 puertos",
+    "categoria": "Redes",
+    "unidades": 6,
+    "precioUnitario": 24.0
+  },
+  {
+    "id": 22,
+    "fecha": "2027-01-28T10:10:00",
+    "cliente": "Gestoría Vega",
+    "producto": "Auriculares con micro",
+    "categoria": "Periféricos",
+    "unidades": 10,
+    "precioUnitario": 29.95
+  },
+  {
+    "id": 23,
+    "fecha": "2027-01-29T12:40:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Router WiFi 6",
+    "categoria": "Redes",
+    "unidades": 9,
+    "precioUnitario": 64.9
+  },
+  {
+    "id": 24,
+    "fecha": "2027-01-30T09:05:00",
+    "cliente": "Taller Ruiz",
+    "producto": "Adaptador WiFi USB",
+    "categoria": "Redes",
+    "unidades": 6,
+    "precioUnitario": 12.3
+  },
+  {
+    "id": 25,
+    "fecha": "2027-01-31T18:30:00",
+    "cliente": "Estudio Lumen",
+    "producto": "Disco SSD 1 TB",
+    "categoria": "Almacenamiento",
+    "unidades": 7,
+    "precioUnitario": 79.0
+  },
+  {
+    "id": 26,
+    "fecha": "2027-02-01T00:00:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Ratón inalámbrico",
+    "categoria": "Periféricos",
+    "unidades": 9,
+    "precioUnitario": 14.9
+  },
+  {
+    "id": 27,
+    "fecha": "2027-02-02T10:30:00",
+    "cliente": "Academia Futuro",
+    "producto": "Webcam Full HD",
+    "categoria": "Periféricos",
+    "unidades": 12,
+    "precioUnitario": 39.5
+  },
+  {
+    "id": 28,
+    "fecha": "2027-02-04T13:15:00",
+    "cliente": "Estudio Lumen",
+    "producto": "Switch 8 puertos",
+    "categoria": "Redes",
+    "unidades": 10,
+    "precioUnitario": 24.0
+  },
+  {
+    "id": 29,
+    "fecha": "2027-02-08T11:45:00",
+    "cliente": "Colegio San Isidro",
+    "producto": "Memoria USB 64 GB",
+    "categoria": "Almacenamiento",
+    "unidades": 2,
+    "precioUnitario": 8.5
+  },
+  {
+    "id": 30,
+    "fecha": "2027-02-10T16:00:00",
+    "cliente": "Estudio Lumen",
+    "producto": "Memoria USB 64 GB",
+    "categoria": "Almacenamiento",
+    "unidades": 12,
+    "precioUnitario": 8.5
+  }
+]
