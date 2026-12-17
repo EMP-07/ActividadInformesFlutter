@@ -33,14 +33,67 @@ class SalesReport extends ReportTemplate {
       ];
     }
 
-    final summary = SalesSummary(sales);
+        final summary = SalesSummary(sales);
+    final groups = summary.groupByCategory();
 
     return [
-      for (final group in summary.groupByCategory()) ..._buildGroup(group),
+      _buildChart(groups),
+      for (final group in groups) ..._buildGroup(group),
       _buildTotals(summary),
     ];
   } // <-- aquí termina buildContent()
 
+  /// Gráfico de barras: importe de cada categoría.
+  pw.Widget _buildChart(List<SaleGroup> groups) {
+    // Euros sin decimales para el eje Y: 1.000 €
+    final axisMoney =
+        NumberFormat.currency(locale: 'es_ES', symbol: '€', decimalDigits: 0);
+
+    final maxAmount =
+        groups.fold<double>(0, (m, g) => g.amount > m ? g.amount : m);
+    final ticks = SalesSummary.niceAxisTicks(maxAmount);
+
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text('Importe por categoría',
+            style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 12)),
+        pw.SizedBox(height: 8),
+        pw.SizedBox(
+          height: 200,
+          child: pw.Chart(
+            grid: pw.CartesianGrid(
+              // Eje X: nombre de cada categoría
+              xAxis: pw.FixedAxis.fromStrings(
+                groups.map((g) => g.category).toList(),
+                marginStart: 40,
+                marginEnd: 40,
+                ticks: true,
+              ),
+              // Eje Y: valores redondos con formato de euros
+              yAxis: pw.FixedAxis(
+                ticks,
+                format: (v) => axisMoney.format(v),
+                divisions: true,
+              ),
+            ),
+            datasets: [
+              pw.BarDataSet(
+                color: PdfColors.blue400,
+                width: 36,
+                data: List.generate(
+                  groups.length,
+                  (i) => pw.PointChartValue(i.toDouble(), groups[i].amount),
+                ),
+              ),
+            ],
+          ),
+        ),
+        pw.SizedBox(height: 16),
+      ],
+    );
+  }
+  
   /// Cuadro final con los totales generales.
   pw.Widget _buildTotals(SalesSummary summary) {
     pw.Widget row(String label, String value, {bool bold = false}) {

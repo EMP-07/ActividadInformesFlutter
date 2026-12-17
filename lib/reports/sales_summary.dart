@@ -1,5 +1,7 @@
 import '../models/sale.dart';
 
+import 'dart:math';
+
 /// Un grupo de ventas de la misma categoría, con sus subtotales.
 class SaleGroup {
   final String category;
@@ -84,4 +86,26 @@ class SalesSummary {
 
   /// Redondea a 2 decimales (céntimos) para evitar cosas como 44,70000001
   static double _round2(double value) => (value * 100).round() / 100;
+
+  /// Marcas "redondas" para el eje Y: de 0 hasta un valor que cubra el máximo.
+  /// Ejemplo: máximo 4.483,10 → 0, 1000, 2000, 3000, 4000, 5000
+  static List<double> niceAxisTicks(double maxValue, {int targetTicks = 5}) {
+    if (maxValue <= 0) return [0, 1];
+
+    // Paso aproximado, y lo redondeamos a 1, 2, 5 o 10 (× potencia de 10)
+    final rawStep = maxValue / targetTicks;
+    final magnitude = pow(10, (log(rawStep) / ln10).floor()).toDouble();
+    final residual = rawStep / magnitude;
+    final niceResidual = residual <= 1
+        ? 1
+        : residual <= 2
+        ? 2
+        : residual <= 5
+        ? 5
+        : 10;
+    final step = niceResidual * magnitude;
+
+    final count = (maxValue / step).ceil();
+    return List<double>.generate(count + 1, (i) => i * step);
+  }
 }
