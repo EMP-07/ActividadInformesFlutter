@@ -4,7 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 
 import 'data/asset_sales_repository.dart';
-import 'screens/sales_screen.dart';
+import 'screens/reports_menu_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const SalesScreen(repository: AssetSalesRepository()),
+      home: const ReportsMenuScreen(salesRepository: AssetSalesRepository()),
     );
   }
 }
